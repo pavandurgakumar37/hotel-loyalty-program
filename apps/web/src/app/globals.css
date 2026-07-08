@@ -40,6 +40,24 @@ button {
   cursor: pointer;
 }
 
+input,
+select {
+  font: inherit;
+}
+
+input,
+select,
+button {
+  letter-spacing: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(15, 118, 110, 0.28);
+  outline-offset: 2px;
+}
+
 .loyaltyShell {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
@@ -73,6 +91,7 @@ button {
 
 .brandMark {
   color: #f8fafc;
+  border: 0;
   background: #9f1239;
 }
 
@@ -82,7 +101,9 @@ button {
 }
 
 .navButton {
+  position: relative;
   color: #cbd5e1;
+  border: 0;
   background: transparent;
 }
 
@@ -90,6 +111,28 @@ button {
 .navButton:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.12);
+}
+
+.navTooltip {
+  position: absolute;
+  left: 54px;
+  z-index: 30;
+  padding: 7px 9px;
+  color: #ffffff;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 8px;
+  background: #111827;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  transform: translateX(-4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.navButton:hover .navTooltip,
+.navButton:focus-visible .navTooltip {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .workspace {
@@ -142,6 +185,7 @@ h2 {
 }
 
 .topbarActions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -151,7 +195,8 @@ h2 {
 
 .livePill,
 .primaryButton,
-.selectShell {
+.selectShell,
+.miniButton {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -185,6 +230,76 @@ h2 {
   background: var(--teal-dark);
 }
 
+.primaryButton:hover {
+  background: var(--teal);
+}
+
+.miniButton {
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.miniButton.dark {
+  color: #ffffff;
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
+}
+
+.miniIconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.notificationButton {
+  position: relative;
+}
+
+.notificationButton > span {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  border-radius: 999px;
+  background: var(--red);
+}
+
+.contextBand {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(260px, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(17, 24, 39, 0.04);
+}
+
+.contextBand p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
 .metricGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -204,6 +319,13 @@ h2 {
   border-radius: 8px;
   background: var(--surface);
   box-shadow: 0 8px 22px rgba(17, 24, 39, 0.04);
+  text-align: left;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.metricCard:hover {
+  border-color: #95b8b2;
+  transform: translateY(-1px);
 }
 
 .metricCard p,
@@ -264,6 +386,7 @@ h2 {
   border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--shadow);
+  scroll-margin-top: 18px;
 }
 
 .propertyPanel,
@@ -364,14 +487,25 @@ h2 {
   gap: 10px;
 }
 
-.memberStats div {
+.memberStats button {
   display: grid;
   gap: 8px;
   min-height: 116px;
   padding: 14px;
+  color: var(--ink);
+  text-align: left;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #ffffff;
+}
+
+.memberStats button:hover,
+.tableRow:hover,
+.propertyTile:hover,
+.eventRow:hover,
+.offerSummary:hover,
+.serviceQueue button:hover {
+  border-color: #95b8b2;
 }
 
 .memberStats span {
@@ -392,11 +526,18 @@ h2 {
   background: #eef5f5;
 }
 
-.barChart span {
+.barChart button {
   flex: 1;
   min-width: 10px;
+  border: 0;
   border-radius: 6px 6px 0 0;
   background: var(--teal);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.barChart button:hover {
+  background: var(--teal-dark);
+  transform: translateY(-2px);
 }
 
 .chartFooter {
@@ -418,8 +559,15 @@ h2 {
   display: grid;
   grid-template-columns: 12px minmax(0, 1fr) auto;
   gap: 12px;
+  width: 100%;
   padding: 12px 0;
+  color: var(--ink);
+  text-align: left;
   border-bottom: 1px solid var(--line);
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: transparent;
 }
 
 .eventRow:last-child {
@@ -427,7 +575,9 @@ h2 {
 }
 
 .eventRow strong,
-.offerRow strong {
+.offerRow strong,
+.commandResult strong,
+.notificationItem strong {
   display: block;
   min-width: 0;
 }
@@ -482,9 +632,17 @@ h2 {
 
 .tableRow {
   padding: 12px;
+  width: 100%;
+  color: var(--ink);
+  text-align: left;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #f8fafc;
+}
+
+.tableRow.active {
+  border-color: #7fc3b7;
+  background: #ecfdf5;
 }
 
 .risk {
@@ -516,9 +674,16 @@ h2 {
   min-width: 0;
   margin: 0;
   overflow: hidden;
+  color: var(--ink);
+  text-align: left;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #ffffff;
+}
+
+.propertyTile.active {
+  border-color: #7fc3b7;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
 }
 
 .propertyTile img {
@@ -528,20 +693,82 @@ h2 {
   object-fit: cover;
 }
 
-.propertyTile figcaption {
+.propertyCaption {
   display: grid;
   gap: 4px;
   padding: 12px;
 }
 
-.offerRow {
+.propertyCaption span {
+  color: var(--muted);
+}
+
+.propertyDetail,
+.marketDetail {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) 0.5fr 0.6fr 0.5fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: center;
+  margin-top: 12px;
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #f8fafc;
+}
+
+.propertyDetail > span,
+.marketDetail > span {
+  color: var(--muted);
+}
+
+.offerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 0.45fr 0.55fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.offerSummary {
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  text-align: left;
+  border: 0;
+  background: transparent;
+}
+
+.statusPill {
+  width: fit-content;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.statusLive {
+  color: #065f46;
+  background: #d1fae5;
+}
+
+.statusReview {
+  color: #7c2d12;
+  background: #ffedd5;
+}
+
+.statusDraft {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.rowActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .ledgerPanel {
@@ -555,7 +782,8 @@ h2 {
 }
 
 .liabilityStack div,
-.serviceQueue div {
+.liabilityStack button,
+.serviceQueue button {
   justify-content: space-between;
   gap: 12px;
   min-height: 54px;
@@ -563,18 +791,265 @@ h2 {
   border-radius: 8px;
 }
 
-.liabilityStack div {
+.liabilityStack button {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  text-align: left;
+  border: 0;
   background: rgba(255, 255, 255, 0.09);
 }
 
-.serviceQueue div {
+.serviceQueue button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: var(--ink);
+  text-align: left;
   border: 1px solid var(--line);
   background: #f8fafc;
+}
+
+.serviceQueue button.resolved {
+  color: #065f46;
+  border-color: #a7f3d0;
+  background: #ecfdf5;
 }
 
 .serviceQueue span {
   flex: 1;
   min-width: 0;
+}
+
+.filterPanel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.filterPanel label,
+.formGrid label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.filterPanel select,
+.formGrid select,
+.formGrid input,
+.searchField input {
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: start center;
+  padding: 70px 18px 18px;
+  background: rgba(15, 23, 42, 0.38);
+}
+
+.commandPalette,
+.offerModal,
+.notificationPanel,
+.opsDrawer {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+.commandPalette,
+.offerModal {
+  width: min(720px, 100%);
+  padding: 18px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.panelActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchField {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.searchField input {
+  height: 38px;
+  border: 0;
+  background: transparent;
+}
+
+.commandResults,
+.notificationList,
+.opsList {
+  display: grid;
+  gap: 8px;
+}
+
+.commandResults {
+  margin-top: 12px;
+  max-height: min(460px, 56vh);
+  overflow: auto;
+}
+
+.commandResult,
+.notificationItem,
+.opsList button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 12px;
+  color: var(--ink);
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.commandResult:hover,
+.notificationItem:hover,
+.opsList button:hover {
+  border-color: #95b8b2;
+  background: #ffffff;
+}
+
+.commandResult span {
+  width: fit-content;
+  padding: 3px 7px;
+  color: var(--teal-dark);
+  border-radius: 8px;
+  background: #d9f4ef;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.commandResult small,
+.notificationItem span,
+.opsList small {
+  color: var(--muted);
+}
+
+.notificationPanel {
+  position: fixed;
+  top: 86px;
+  right: 24px;
+  z-index: 70;
+  width: min(420px, calc(100vw - 32px));
+  padding: 16px;
+}
+
+.notificationItem {
+  position: relative;
+}
+
+.notificationItem.unread::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--blue);
+}
+
+.notificationItem.warning.unread::before {
+  background: var(--amber);
+}
+
+.notificationItem.success.unread::before {
+  background: var(--green);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.opsDrawer {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 75;
+  width: min(420px, calc(100vw - 36px));
+  padding: 18px;
+  overflow: auto;
+}
+
+.opsList button {
+  grid-template-columns: 10px minmax(0, 0.5fr) minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.opsList button > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+.opsList em {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 900;
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 13px 15px;
+  color: #ffffff;
+  border-radius: 8px;
+  background: #17202a;
+  box-shadow: 0 18px 55px rgba(18, 29, 43, 0.22);
 }
 
 @media (max-width: 1180px) {
@@ -609,14 +1084,17 @@ h2 {
     box-shadow: var(--shadow);
   }
 
-  .brandMark,
-  .navStack .navButton:nth-child(n + 3),
-  .sidebar > .navButton {
+  .brandMark {
     display: none;
   }
 
   .navStack {
     display: flex;
+  }
+
+  .sidebar {
+    max-width: calc(100vw - 28px);
+    overflow-x: auto;
   }
 
   .workspace {
@@ -632,9 +1110,23 @@ h2 {
     justify-content: flex-start;
   }
 
+  .navTooltip {
+    display: none;
+  }
+
+  .contextBand {
+    grid-template-columns: 1fr;
+  }
+
+  .contextBand .miniButton {
+    width: fit-content;
+  }
+
   .metricGrid,
   .dashboardGrid,
-  .propertyStrip {
+  .propertyStrip,
+  .filterPanel,
+  .formGrid {
     grid-template-columns: 1fr;
   }
 
@@ -656,5 +1148,20 @@ h2 {
 
   .eventRow em {
     grid-column: 2;
+  }
+
+  .propertyDetail,
+  .marketDetail,
+  .offerRow {
+    grid-template-columns: 1fr;
+  }
+
+  .rowActions {
+    justify-content: flex-start;
+  }
+
+  .notificationPanel {
+    top: 16px;
+    right: 16px;
   }
 }
