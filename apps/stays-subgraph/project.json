@@ -1,0 +1,25 @@
+{
+  "name": "stays-subgraph",
+  "sourceRoot": "apps/stays-subgraph/src",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx watch --clear-screen=false -r tsconfig-paths/register apps/stays-subgraph/src/main.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/stays-subgraph/tsconfig.app.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/stays-subgraph/tsconfig.app.json --noEmit"
+      }
+    }
+  }
+}

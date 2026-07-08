@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@hotel-loyalty/shared/config": ["libs/shared/config/src/index.ts"],
+      "@hotel-loyalty/shared/data-access": ["libs/shared/data-access/src/index.ts"],
+      "@hotel-loyalty/shared/domain": ["libs/shared/domain/src/index.ts"],
+      "@hotel-loyalty/shared/events": ["libs/shared/events/src/index.ts"]
+    }
+  }
+}

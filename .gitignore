@@ -1,0 +1,11 @@
+.env
+.env.local
+.env.*.local
+.next
+.nx
+coverage
+dist
+node_modules
+npm-debug.log*
+tmp
+*.tsbuildinfo

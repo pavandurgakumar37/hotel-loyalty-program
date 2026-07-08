@@ -1,0 +1,129 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: tools/docker/Dockerfile.node
+    command: npx nx serve web
+    environment:
+      NEXT_PUBLIC_GRAPHQL_URL: http://localhost:3333/graphql
+      NEXT_PUBLIC_REALTIME_URL: http://localhost:3333/loyalty-events
+    ports:
+      - "4200:4200"
+    depends_on:
+      - api-gateway
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: tools/docker/Dockerfile.node
+    command: npx nx serve api-gateway
+    environment:
+      API_GATEWAY_PORT: 3333
+      MEMBERS_SUBGRAPH_URL: http://members-subgraph:3341/graphql
+      STAYS_SUBGRAPH_URL: http://stays-subgraph:3342/graphql
+      REWARDS_SUBGRAPH_URL: http://rewards-subgraph:3343/graphql
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CLIENT_ID: loyalty-gateway
+      KAFKA_GROUP_ID: loyalty-gateway
+    ports:
+      - "3333:3333"
+    depends_on:
+      - members-subgraph
+      - stays-subgraph
+      - rewards-subgraph
+      - kafka
+
+  members-subgraph:
+    build:
+      context: .
+      dockerfile: tools/docker/Dockerfile.node
+    command: npx nx serve members-subgraph
+    environment:
+      MEMBERS_SUBGRAPH_PORT: 3341
+      DATABASE_ENABLED: "true"
+      POSTGRES_URL: postgres://loyalty:loyalty@postgres:5432/loyalty
+    ports:
+      - "3341:3341"
+    depends_on:
+      - postgres
+
+  stays-subgraph:
+    build:
+      context: .
+      dockerfile: tools/docker/Dockerfile.node
+    command: npx nx serve stays-subgraph
+    environment:
+      STAYS_SUBGRAPH_PORT: 3342
+      DATABASE_ENABLED: "true"
+      POSTGRES_URL: postgres://loyalty:loyalty@postgres:5432/loyalty
+      KAFKA_BROKERS: kafka:9092
+    ports:
+      - "3342:3342"
+    depends_on:
+      - postgres
+      - kafka
+
+  rewards-subgraph:
+    build:
+      context: .
+      dockerfile: tools/docker/Dockerfile.node
+    command: npx nx serve rewards-subgraph
+    environment:
+      REWARDS_SUBGRAPH_PORT: 3343
+      DATABASE_ENABLED: "true"
+      MONGO_URL: mongodb://mongo:27017/loyalty
+      KAFKA_BROKERS: kafka:9092
+    ports:
+      - "3343:3343"
+    depends_on:
+      - mongo
+      - kafka
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: loyalty
+      POSTGRES_PASSWORD: loyalty
+      POSTGRES_DB: loyalty
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  kafka:
+    image: bitnami/kafka:3.7
+    environment:
+      KAFKA_CFG_NODE_ID: 1
+      KAFKA_CFG_PROCESS_ROLES: broker,controller
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CFG_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE: "true"
+      ALLOW_PLAINTEXT_LISTENER: "yes"
+    ports:
+      - "9092:9092"
+    volumes:
+      - kafka-data:/bitnami/kafka
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    ports:
+      - "8080:8080"
+    depends_on:
+      - kafka
+
+volumes:
+  postgres-data:
+  mongo-data:
+  kafka-data:

@@ -1,0 +1,13 @@
+{
+  "name": "shared-data-access",
+  "sourceRoot": "libs/shared/data-access/src",
+  "projectType": "library",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p libs/shared/data-access/tsconfig.lib.json --noEmit"
+      }
+    }
+  }
+}

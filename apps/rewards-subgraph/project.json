@@ -1,0 +1,25 @@
+{
+  "name": "rewards-subgraph",
+  "sourceRoot": "apps/rewards-subgraph/src",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx watch --clear-screen=false -r tsconfig-paths/register apps/rewards-subgraph/src/main.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/rewards-subgraph/tsconfig.app.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/rewards-subgraph/tsconfig.app.json --noEmit"
+      }
+    }
+  }
+}
